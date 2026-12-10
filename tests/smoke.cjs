@@ -106,13 +106,13 @@ async function screenshot(page, path) {
     });
     await page.locator('#copy-email').click();
     await page.waitForFunction(() => document.querySelector('#copy-status').textContent === 'Email copied to clipboard.');
-    assert.equal(await page.evaluate(() => window.copiedEmail), 'vipul.ojha.dev@gmail.com');
+    assert.equal(await page.evaluate(() => window.copiedEmail), 'vipulojha.dev@gmail.com');
     await page.evaluate(() => {
       Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('denied'); } } });
     });
     await page.locator('#copy-email').click();
     await page.waitForFunction(() => document.querySelector('#copy-status').textContent === 'Could not copy. Use the email link instead.');
-    assert.ok(await page.locator('[data-panel="contact"] a[href="mailto:vipul.ojha.dev@gmail.com"]').isVisible());
+    assert.ok(await page.locator('[data-panel="contact"] a[href="mailto:vipulojha.dev@gmail.com"]').isVisible());
     await page.keyboard.press('Escape');
     await screenshot(page, 'preview-sol-desktop.png');
     console.log('PASS: persisted light/dark theme and user-triggered clipboard success/denial feedback (clipboard stubbed).');
